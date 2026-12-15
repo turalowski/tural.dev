@@ -1,0 +1,286 @@
+/* 2027 targets: paper ledger cards on a desk. Scoped to .targets-page. */
+
+.targets-page {
+  --p-desk: #d9d1c1;
+  --p-paper: #f7f2e7;
+  --p-card: #efe6d2;
+  --p-ink: #1e1c19;
+  --p-muted: #8a8173;
+  --p-rule: #c9bfac;
+  --p-off: #e3dac7;
+  --p-blue: #2747b0;
+  --p-red: #c8361f;
+
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(255, 255, 255, 0.35), transparent 60%),
+    var(--p-desk);
+  color: var(--p-ink);
+  font-family: var(--font-mono), "Source Code Pro", monospace;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.p-muted { color: var(--p-muted); }
+.p-blue { color: var(--p-blue); }
+.p-red { color: var(--p-red); }
+
+.p-year {
+  font-family: var(--font-sans), sans-serif;
+  font-weight: 800;
+  font-size: 3rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.p-link {
+  color: var(--p-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--p-rule);
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.p-link:hover { text-decoration-color: currentColor; }
+
+/* ── Card: paper with a perforated top edge ── */
+
+.p-card {
+  position: relative;
+  padding: 1.25rem 1.25rem 1.1rem;
+  background: var(--p-paper);
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.04),
+    0 12px 24px -16px rgba(60, 45, 20, 0.45);
+}
+.p-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -4px;
+  height: 8px;
+  background: radial-gradient(circle at 6px 4px, var(--p-desk) 3px, transparent 3.5px) 0 0 / 12px 8px repeat-x;
+}
+
+.p-stamp {
+  position: absolute;
+  top: 3.25rem;
+  right: 1.25rem;
+  padding: 0.1rem 0.6rem;
+  border: 2px solid var(--p-red);
+  border-radius: 4px;
+  color: var(--p-red);
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  transform: rotate(-8deg);
+  opacity: 0.85;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  animation: p-stamp 0.35s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+@keyframes p-stamp {
+  from { transform: rotate(-8deg) scale(1.8); opacity: 0; }
+}
+
+/* Segmented bar. */
+.p-cells {
+  display: flex;
+  flex: 1;
+  gap: 2px;
+}
+.p-cells i {
+  flex: 1;
+  height: 12px;
+  background: var(--p-off);
+  transition: background 0.3s;
+}
+.p-cells i.on { background: var(--p-ink); }
+
+/* Label ........ value */
+.p-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.p-dots {
+  flex: 1;
+  border-bottom: 1px dotted var(--p-rule);
+  transform: translateY(-4px);
+}
+
+.p-input {
+  flex: 1 1 0%;
+  min-width: 0;
+  height: 2.1rem;
+  padding: 0 0.5rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--p-ink);
+  color: var(--p-blue);
+  font: inherit;
+  outline: none;
+}
+.p-input::placeholder { color: var(--p-muted); }
+.p-input:focus { background: rgba(39, 71, 176, 0.06); }
+.p-input[aria-invalid="true"] { border-bottom-color: var(--p-red); }
+
+.p-button {
+  flex-shrink: 0;
+  height: 2.1rem;
+  padding: 0 0.9rem;
+  background: var(--p-ink);
+  color: var(--p-paper);
+  font: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: 0;
+  cursor: pointer;
+}
+.p-button:hover { background: var(--p-blue); }
+.p-button:focus-visible,
+.p-row:focus-visible {
+  outline: 2px solid var(--p-blue);
+  outline-offset: 2px;
+}
+
+/* Investments: one square per 1K. */
+.p-coins {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+}
+.p-coins span {
+  display: grid;
+  place-items: center;
+  height: 1.6rem;
+  border: 1px dashed var(--p-rule);
+  font-size: 0.65rem;
+  color: var(--p-muted);
+  transition: background 0.3s, color 0.3s;
+}
+.p-coins span.on {
+  border: 1px solid var(--p-ink);
+  background: var(--p-ink);
+  color: var(--p-paper);
+}
+
+/* ── Mortgage punch card ── */
+
+.p-punchcard {
+  background: var(--p-card);
+  /* Clipped top-right corner, like a punch card. */
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
+}
+.p-punchcard::before { display: none; }
+
+.p-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.3rem 0.25rem;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid rgba(201, 191, 172, 0.6);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.p-row:hover { background: rgba(255, 255, 255, 0.4); }
+.p-row-month {
+  width: 2.25rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+}
+.p-row.now .p-row-month {
+  color: var(--p-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.p-holes {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 3px;
+  max-width: 16rem;
+}
+.p-holes i {
+  font-style: normal;
+  font-size: 0.6rem;
+  line-height: 1.1rem;
+  letter-spacing: -0.05em;
+  text-align: center;
+  color: rgba(138, 129, 115, 0.55);
+}
+.p-holes i.slot {
+  border: 1px dashed var(--p-rule);
+  border-radius: 2px;
+}
+.p-row.paid .p-holes i.slot {
+  border: 0;
+  background: var(--p-desk);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+.p-row-status {
+  width: 7rem;
+  text-align: right;
+  font-size: 0.75rem;
+}
+.p-paid {
+  color: var(--p-blue);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p-stamp { animation: none; }
+}
+
+/* The seasonal gutter art assumes the 50rem blog column; this page is wider. */
+body:has(.targets-page) .new-year-side { display: none; }
+
+/* Reading list. */
+.p-book {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px dashed var(--p-rule);
+}
+.p-page {
+  flex: 0 0 4rem;
+  height: 1.6rem;
+  text-align: right;
+}
+
+/* Movies: 50 ticket stubs, notched on both sides. */
+.p-tickets {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+}
+.p-tickets span {
+  display: grid;
+  place-items: center;
+  height: 1.35rem;
+  font-size: 0.6rem;
+  color: var(--p-muted);
+  background:
+    radial-gradient(circle at 0 50%, var(--p-paper) 3px, transparent 3.5px),
+    radial-gradient(circle at 100% 50%, var(--p-paper) 3px, transparent 3.5px),
+    var(--p-off);
+  transition: background 0.3s, color 0.3s;
+}
+.p-tickets span.on {
+  color: var(--p-paper);
+  background:
+    radial-gradient(circle at 0 50%, var(--p-paper) 3px, transparent 3.5px),
+    radial-gradient(circle at 100% 50%, var(--p-paper) 3px, transparent 3.5px),
+    var(--p-red);
+  cursor: default;
+}
